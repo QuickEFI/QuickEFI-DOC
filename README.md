@@ -49,7 +49,7 @@ docs/
 2. 上传 Pages 产物；
 3. 部署到 GitHub Pages。
 
-首次部署前，仓库需要在 **Settings → Pages → Build and deployment** 中把 Source 设为 **GitHub Actions**。工作流中的 `actions/configure-pages` 已尝试自动启用 Pages。
+首次部署前，仓库需要在 **Settings → Pages → Build and deployment** 中把 Source 设为 **GitHub Actions**。`GITHUB_TOKEN` 无权创建 Pages 站点，这一步需要管理员在仓库设置中完成；启用后重新运行工作流即可发布。
 
 ## 内容约定
 

@@ -31,6 +31,7 @@ export default defineConfig({
       { text: '参考', link: '/reference/index-format', activeMatch: '/reference/' },
       { text: '成功案例', link: '/showcase' },
       { text: '更新日志', link: '/changelog' },
+      { text: '资源下载', link: 'https://efires.opkg.cn/downloads' },
       { text: '关于', link: '/about' },
     ],
     sidebar: [

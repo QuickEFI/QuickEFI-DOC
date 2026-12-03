@@ -1,6 +1,6 @@
 # 资源源与索引格式
 
-主题、镜像与 OCLP 自定义源都通过偏好设置 →「资源源」中的 URL 获取。格式统一为 JSON，`schema` 当前为 `1`。每一项都可以在应用内直接「测试」连接与格式。
+主题与 OCLP 自定义源通过偏好设置 →「资源源」中的 URL 获取；镜像索引有内置默认地址（`efires.opkg.cn`），也可以自定义。格式统一为 JSON，`schema` 当前为 `1`。每一项都可以在应用内直接「测试」连接与格式。
 
 ## 通用规则
 
@@ -54,19 +54,48 @@
 
 ## 镜像索引
 
+镜像管理使用 `releases` 结构，与资源站 `https://efires.opkg.cn/data/releases.json` 同源。未填写自定义地址时，客户端依次尝试资源站、GitHub raw、本地缓存，最后回退到内置索引。
+
 ```json
 {
   "schema": 1,
-  "images": [
+  "updated": "2026-12-03T16:14:13.115Z",
+  "releases": [
     {
-      "id": "macos-sonoma-14.7",
-      "name": "macOS Sonoma 14.7",
-      "type": "dmg",
-      "version": "14.7",
-      "size": 734003200,
-      "sha256": "<sha256>",
-      "urls": ["https://example.com/sonoma.dmg"],
-      "notes": "完整安装镜像"
+      "id": "tahoe",
+      "name": "macOS Tahoe",
+      "major": "26",
+      "accent": "#3a0ca3",
+      "legacyRecovery": true,
+      "online": {
+        "boardId": "Mac-CFF7D910A743CAAF",
+        "mlb": "00000000000000000",
+        "osType": "latest"
+      },
+      "versions": [
+        {
+          "id": "26.7.3",
+          "version": "26.7.3",
+          "build": "25G342",
+          "date": "2026-11-09",
+          "latest": true,
+          "offline": {
+            "kind": "pkg",
+            "url": "https://swcdn.apple.com/…/InstallAssistant.pkg",
+            "size": 18388869343
+          },
+          "recovery": {
+            "parts": [
+              {
+                "name": "macOS Tahoe 26.4 恢复版.part1.rar",
+                "url": "https://shared.pika.net.cn/…/part1.rar",
+                "size": 8588886016
+              }
+            ]
+          },
+          "note": "可选备注"
+        }
+      ]
     }
   ]
 }
@@ -74,14 +103,18 @@
 
 | 字段 | 必需 | 说明 |
 | --- | --- | --- |
-| `id` | 是 | 唯一标识 |
-| `name` | 是 | 显示名称 |
-| `type` | 是 | `dmg` / `iso` / `rdr` / `cdr` |
-| `version` | 否 | 版本号 |
-| `size` | 否 | 文件大小（字节） |
-| `sha256` | 否 | 文件校验值 |
-| `urls` | 是 | 下载地址数组，支持多个回退 |
-| `notes` | 否 | 备注 |
+| `releases[].id` | 是 | 主版本标识 |
+| `releases[].name` | 是 | 显示名称 |
+| `releases[].major` | 是 | 主版本号，字符串（`10.7`、`26`），避免浮点精度问题 |
+| `releases[].accent` | 否 | 主版本徽标颜色，`#RRGGBB` |
+| `releases[].legacyRecovery` | 否 | 为 `true` 时离线盘改用 Monterey Recovery 引导（Sonoma 及以后） |
+| `releases[].online` | 否 | macrecovery 参数：`boardId`、`mlb`、`osType`（`default` / `latest`） |
+| `releases[].versions[]` | 是 | 子版本列表，`latest: true` 为默认选中项 |
+| `versions[].offline` | 否 | `kind`（`pkg` / `dmg`）、`url`、`size` |
+| `versions[].recovery` | 否 | `parts[]`：`name`、`url`、`size` |
+| `versions[].note` | 否 | 备注 |
+
+全部直链使用 `https://`；`size` 为字节数，用于显示与下载校验。旧版 `images[]` 索引已不再被镜像页读取。
 
 ## OCLP 自定义索引
 

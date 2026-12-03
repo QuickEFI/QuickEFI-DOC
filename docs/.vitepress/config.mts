@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 
-const base = '/QuickEFI-DOC/'
+const base = '/'
 
 export default defineConfig({
   base,
@@ -22,7 +22,7 @@ export default defineConfig({
     ['meta', { property: 'og:image', content: `${base}logo.png` }],
   ],
   sitemap: {
-    hostname: 'https://quickefi.github.io/QuickEFI-DOC/',
+    hostname: 'https://efibox.opkg.cn',
   },
   themeConfig: {
     logo: '/logo.svg',

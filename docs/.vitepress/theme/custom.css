@@ -100,3 +100,55 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 阿拉伯语等 RTL 语言：正文跟随书写方向，代码与路径保持 LTR。 */
+[dir='rtl'] .vp-doc {
+  text-align: right;
+}
+
+[dir='rtl'] .vp-doc ul,
+[dir='rtl'] .vp-doc ol {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
+[dir='rtl'] .vp-doc blockquote {
+  border-left: 0;
+  border-right: 4px solid var(--vp-c-divider);
+  padding-left: 0;
+  padding-right: 16px;
+}
+
+[dir='rtl'] .vp-doc pre,
+[dir='rtl'] .vp-doc code {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir='rtl'] .vp-doc table {
+  direction: rtl;
+}
+
+[dir='rtl'] .home-step {
+  text-align: right;
+}
+
+/* RTL：VitePress 的离屏导航会把页面撑出横向滚动条，这里裁掉不可见的溢出。 */
+html[dir='rtl'] {
+  overflow-x: hidden;
+}
+
+/* 文档侧边栏收窄；中文标签统一控制在四个字以内。 */
+:root {
+  --vp-sidebar-width: 216px;
+}
+
+/* 语言切换由自定义按钮接管，隐藏 VitePress 只在 1280px 以上出现的旧入口。 */
+.VPNavBarTranslations {
+  display: none !important;
+}
+
+/* 窄屏下 VitePress 会把语言列表塞进“更多”菜单，和右上角按钮重复。 */
+.VPNavBarExtra .translations {
+  display: none !important;
+}

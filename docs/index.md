@@ -3,22 +3,11 @@ layout: home
 
 hero:
   name: QuickEFI
-  text: OpenCore EFI 配置与引导生成
-  tagline: 从硬件识别到 EFI 写入，把复杂的 OpenCore 配置整理成可检查、可回退的步骤。
+  text: 高效黑果安装工具
+  tagline: 快速、简单创建黑苹果引导文件，支持设备定制
   image:
     src: /logo.svg
     alt: QuickEFI
-  actions:
-    - theme: brand
-      text: 快速开始
-      link: /guide/quick-start
-    - theme: alt
-      text: 了解功能
-      link: /guide/
-    - theme: alt
-      text: 成功案例
-      link: /showcase
-
 features:
   - icon:
       src: /icons/cpu.svg
@@ -58,7 +47,7 @@ features:
     linkText: 浏览工具
 ---
 
-## 从硬件到 EFI，一条清晰的路径
+## 三步生成引导
 
 <div class="home-steps">
   <a class="home-step" href="./guide/quick-start">
@@ -75,7 +64,7 @@ features:
   </a>
 </div>
 
-## 为什么选择 QuickEFI
+## QuickEFI 的做法
 
 - **离线优先**：硬件识别、配置生成、SSDT/EDID 处理全部在本机完成，不上传硬件信息。
 - **过程可检查**：每个步骤都能看到将要写入的配置、驱动与补丁，生成前有完整汇总。
